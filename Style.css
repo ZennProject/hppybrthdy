@@ -9,67 +9,7 @@ body {
     text-align: center;
     overflow-y: auto;
     flex-direction: column;
-}
-.container {
-    position: relative;
-    text-align: center;
-    width: 90%;
-    max-width: 600px;
-    padding-top: 200px;
-}
-.profile-pic {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    object-fit: cover;
-    display: none;
-    margin-bottom: 20px;
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-}
-.balloons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-.balloon {
-    width: 60px;
-    height: 80px;
-    background-color: red;
-    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 18px;
-    font-weight: bold;
-    color: white;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    animation: float 4s infinite ease-in-out alternate;
-    position: relative;
-    border: 3px solid lime;
-}
-.balloon::after {
-    content: '';
-    width: 2px;
-    height: 50px;
-    background-color: black;
-    position: absolute;
-    bottom: -50px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-left: 2px solid black;
-    border-radius: 10px;
-    height: 60px;
-    display: block;
-}
-.balloon:nth-child(odd) { animation-duration: 3s; }
-.balloon:nth-child(even) { animation-duration: 5s; }
-@keyframes float {
-    0% { transform: translateY(20px); }
-    100% { transform: translateY(-20px); }
+    touch-action: manipulation;
 }
 .popup-container {
     position: fixed;
@@ -94,26 +34,100 @@ body {
     max-width: 200px;
     margin-top: 20px;
 }
-input, button {
-    font-size: 16px;
-    padding: 10px;
+.container {
+    position: relative;
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+    padding-top: 30vh;
 }
-
+.profile-pic {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: none;
+    margin-bottom: 20px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
 #messageContainer {
     display: none;
     /* text-align: center; */
     margin-top: 20px;
     padding-bottom: 50px;
 }
+.balloons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+    margin-top: 20px;
+    position: relative;
+}
+.balloon-img {
+    width: 8vw;
+    max-width: 80px;
+    height: auto;
+    position: relative;
+}
+.balloon-text {
+    position: absolute;
+    top: 16%;
+    left: 40%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    font-size: 2vw;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+.stitch {
+    position: fixed;
+    left: 15px;
+    bottom: 20px;
+    width: 75px;
+    cursor: grab;
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    display: none;
+    touch-action: none;
+    user-select: none;
+}
+.stitch:hover {
+    transform: scale(1.1);
+}
+.stitch:active {
+    cursor: grabbing;
+}
+@keyframes flyUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-500px); opacity: 0; }
+}
+@keyframes flyRandom {
+    0% { transform: translate(0, 0); opacity: 1; }
+    100% { transform: translate(calc(100vw * (rand() - 0.5)), calc(-100vh * rand())); opacity: 0; }
+}
+@keyframes floating {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+.floating-balloon {
+    animation: floating 3s infinite ease-in-out;
+}
+
 footer {
     background-color: black;
     color: white;
     width: 100%;
-    /* position: fixed; */
     bottom: 0;
     left: 0;
     text-align: center;
-    padding: 3px 0;
+    padding: 5px 0;
+    font-size: 15px;
 }
 .author {
     color: yellow;

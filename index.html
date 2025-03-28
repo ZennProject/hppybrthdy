@@ -5,15 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happy birthday</title>
     <link rel="stylesheet" href="Style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
+
 </head>
 <body>
     <div class="container">
-        <img id="profilePic" class="profile-pic" src="" alt="Foto Pengunjung">
+        <img id="profilePic" class="profile-pic" src="" alt="Foto Pengunjung" onclick="openProfilePic()">
         <h1 id="welcomeText">Selamat Datang</h1>
         <div class="balloons" id="balloonContainer"></div>
         <img src="img/kue1.png" class="cake" alt="Kue Ulang Tahun">
     </div>
     
+    <img src="img/stitch.png" class="stitch" id="stitch" onclick="releaseBalloons()">
+
     <div class="popup-container" id="popup">
         <div class="popup">
             <p>Masukkan nama panggilan kamu</p>
@@ -23,14 +28,21 @@
     </div>
 
     <div id="messageContainer">
+        <p>tulis harapkan kamu disini, tenang saja tidak ada yang bisa lihat pesan ini bahkan aku sendiri</p>
+        <input type="text" id="messageInput1" placeholder="Masukkan Harapan Anda di sini" onkeydown="handleMessageKeyPress(event)">
+        <button onclick="sendMessage('messageInput1')">Kirim</button>
+        <br>
         <p>Hai, Apa kabar??</p>
-        <!-- <label for="messageInput">Tulis pesan:</label> -->
-        <input type="text" id="messageInput" placeholder="Masukkan pesan Anda di sini">
-        <button onclick="sendMessage()">Kirim</button>
+        <input type="text" id="messageInput2" placeholder="Masukkan pesan Anda di sini" onkeydown="handleMessageKeyPress(event)">
+        <button onclick="sendMessage('messageInput2')">Kirim</button>
     </div>
 
-    <audio id="birthdaySong" src="audio/happy_birthday.mp3"></audio>
-    <footer><p>&copy; 2025 <span class="author">Alvian's</span></p></footer>
+    <audio id="birthdaySong"></audio>
+
+    <footer>
+        <p>author</p>
+        <p>&copy; 2025 <span class="author">Alvian's</span></p>
+    </footer> 
     <script src="script.js"></script>
 </body>
 </html>
